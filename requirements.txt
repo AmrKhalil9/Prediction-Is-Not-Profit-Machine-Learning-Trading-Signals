@@ -1,0 +1,15 @@
+# CPU only; no GPU is needed anywhere in the pipeline.
+pandas>=2.0
+numpy>=1.26
+pyarrow>=14.0
+requests>=2.31
+scipy>=1.11
+scikit-learn>=1.3
+lightgbm>=4.0
+catboost>=1.2
+# CPU build of PyTorch, used only by the GRU learner:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.2
+matplotlib>=3.8
+shap>=0.44        # optional: only for the SHAP figure (report.py --skip-shap omits it)
+pytest>=7.4
