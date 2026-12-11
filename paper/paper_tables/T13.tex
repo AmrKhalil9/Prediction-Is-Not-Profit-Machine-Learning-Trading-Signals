@@ -1,0 +1,17 @@
+% Generated only from results.json; requires booktabs and longtable.
+\begin{longtable}{lrrrrrr}
+\toprule
+Strategy & Folds with rate & Rate: folds & Ambiguous & Unmatched & Changes & Pairs compared \\
+\midrule
+\endhead
+h6 lgbm & 19 & 0.005:2 0.01:1 0.03:2 0.05:2 0.075:1 0.1:1 0.15:2 0.2:2 0.3:6 & 14 & 0 & 25 & 32 \\
+h6 logreg & 33 & 0.005:6 0.02:1 0.03:1 0.1:1 0.15:2 0.3:22 & 0 & 0 & 11 & 32 \\
+h24 lgbm & 18 & 0.005:7 0.01:2 0.03:3 0.05:2 0.15:2 0.2:2 & 15 & 0 & 29 & 32 \\
+h24 logreg & 33 & 0.005:11 0.01:7 0.02:4 0.03:1 0.05:2 0.075:2 0.2:2 0.3:4 & 0 & 0 & 22 & 32 \\
+h96 lgbm & 19 & 0.005:7 0.01:3 0.02:1 0.03:1 0.05:1 0.1:1 0.15:3 0.2:1 0.3:1 & 14 & 0 & 29 & 32 \\
+h96 logreg & 33 & 0.005:17 0.01:2 0.03:2 0.05:3 0.075:1 0.1:2 0.15:2 0.2:2 0.3:2 & 0 & 0 & 19 & 32 \\
+h480 lgbm & 19 & 0.02:1 0.03:2 0.05:2 0.075:2 0.1:4 0.15:1 0.2:2 0.3:5 & 14 & 0 & 31 & 32 \\
+h480 logreg & 33 & 0.005:4 0.01:5 0.02:8 0.03:2 0.05:4 0.075:3 0.15:4 0.2:1 0.3:2 & 0 & 0 & 27 & 32 \\
+\bottomrule
+\end{longtable}
+{\footnotesize Chosen signal rate = SIGNAL\_RATES value whose validation quantile equals the chosen threshold. Changes count consecutive months whose matched rate differs; ambiguous folds (tied quantiles) are excluded from the rate counts.}

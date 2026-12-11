@@ -1,0 +1,24 @@
+% Generated only from results.json; requires booktabs and longtable.
+\begin{longtable}{lrrrr}
+\toprule
+Feature & Mean |SHAP| & Fold SD & Mean rank & Top-15 folds (\%) \\
+\midrule
+\endhead
+atr\_pct & 0.0747 & 0.0595 & 1 & 100 \\
+dist\_low\_7d & 0.0166 & 0.013 & 2.67 & 100 \\
+fear\_greed & 0.0141 & 0.0177 & 4.17 & 100 \\
+pair & 0.0138 & 0.0114 & 3 & 100 \\
+day\_of\_week & 0.00659 & 0.00437 & 4.83 & 100 \\
+dist\_ema\_200 & 0.0019 & 0.0017 & 9.92 & 83.3 \\
+return\_168h & 0.00172 & 0.00165 & 9.75 & 83.3 \\
+return\_std\_24h & 0.00152 & 0.00279 & 17.8 & 33.3 \\
+return\_72h & 0.00108 & 0.00113 & 11.6 & 83.3 \\
+ema\_cross\_state & 0.0009 & 0.00124 & 16.1 & 50 \\
+return\_24h & 0.000826 & 0.000907 & 15.7 & 50 \\
+dist\_high\_7d & 0.000756 & 0.000769 & 14.1 & 66.7 \\
+btc\_return\_1h & 0.000344 & 0.000565 & 19.1 & 33.3 \\
+eth\_return\_1h & 0.000247 & 0.000605 & 20.6 & 16.7 \\
+dist\_ema\_50 & 0.000211 & 0.000327 & 19.2 & 33.3 \\
+\bottomrule
+\end{longtable}
+{\footnotesize 24h LightGBM, raw log-odds; SHAP on 6 folds x 512 rows (2024-01, 2024-07, 2025-01, 2025-08, 2026-02, 2026-09); attribution status: ok. }

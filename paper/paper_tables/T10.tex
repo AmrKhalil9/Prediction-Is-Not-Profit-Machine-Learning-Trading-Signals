@@ -1,0 +1,18 @@
+% Generated only from results.json; requires booktabs and longtable.
+\begin{longtable}{lrrrrrrrrr}
+\toprule
+Variant & Model & Trades & AUC & Gross (\%) & Net10 (\%) & Excess (\%) & Skill SPA p & Cash SPA p & DSR \\
+\midrule
+\endhead
+e: catboost & catboost & 4000 & 0.595 & -0.0411 & -0.241 & 0.208 & 0.023 & 1 & 5.47e-163 \\
+e: gru & gru & 7830 & 0.59 & -0.119 & -0.318 & 0.121 & 0.0415 & 1 & 2.40e-209 \\
+f: lgbm\_search & lgbm\_search & 3161 & 0.574 & -0.21 & -0.409 & -0.00786 & 1 & 1 & 4.99e-250 \\
+h: purge7d & lgbm & 8759 & 0.575 & -0.21 & -0.41 & -0.0138 & 1 & 1 & 1.70e-237 \\
+h: purge7d & logreg & 13490 & 0.593 & -0.184 & -0.383 & 0.0425 & 0.179 & 1 & 1.84e-303 \\
+b: rolling & lgbm & 8281 & 0.587 & -0.185 & -0.384 & -0.00704 & 1 & 1 & 8.73e-221 \\
+b: rolling & logreg & 16881 & 0.598 & -0.185 & -0.385 & 0.00939 & 0.381 & 1 & 0 \\
+c: symmetric & lgbm & 7324 & 0.589 & -0.229 & -0.428 & 0.0107 & 0.437 & 1 & 7.23e-251 \\
+c: symmetric & logreg & 16275 & 0.595 & -0.19 & -0.389 & -0.0197 & 1 & 1 & 0 \\
+\bottomrule
+\end{longtable}
+{\footnotesize Additional walk-forward variants at 24 h. Skill SPA p is per model; over all 11 complete 24 h learners (primary and variants) the skill family has SPA p 0.179 (Reality Check 0.259). Not run: none.}

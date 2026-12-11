@@ -1,0 +1,25 @@
+% Pipeline figure (design only; contains no result numbers). Included from main.tex.
+\begin{tikzpicture}[
+  font=\footnotesize, node distance=4mm and 5mm,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=11mm, text width=37mm, fill=black!3},
+  wide/.style={box, text width=80mm},
+  arrow/.style={-{Stealth[length=2mm]}, semithick}]
+\node[box] (data) {\textbf{Public spot archives}\\hourly candles, checksum-verified\\fixed 30-pair universe};
+\node[box, right=of data] (feat) {\textbf{Causal features}\\backward windows only\\BTC/ETH context, sentiment};
+\node[box, right=of feat] (lab) {\textbf{Triple-barrier labels}\\long only; four holds\\6\,h, 24\,h, 96\,h, 480\,h};
+\node[wide, below=7mm of feat] (fold) {\textbf{Monthly walk-forward fold} (test months Jan 2024 -- Sep 2026)\\[1mm] expanding training $\,\vert\,$ purge $\,\vert\,$ validation (3 months) $\,\vert\,$ purge $\,\vert\,$ test month\\ purge $\ge\max(48\,\mathrm{h},\ \text{hold})$; thresholds and tuning use validation only};
+\node[box, below=8mm of fold] (thr) {\textbf{Threshold on validation}\\fixed signal-rate grid\\max.\ mean net, $\ge$30 trades};
+\node[box, left=of thr] (models) {\textbf{Learners}\\LightGBM, logistic,\\CatBoost, GRU};
+\node[box, right=of thr] (exec) {\textbf{Test execution, once}\\next-bar open, slippage\\fee grid, capacity limit};
+\node[box, below=10mm of models] (bench) {\textbf{Benchmarks}\\count-matched random,\\momentum, EMA/RSI,\\buy-and-hold, cash};
+\node[box, right=of bench] (skill) {\textbf{Skill}\\gross excess over random\\SPA / RC vs random};
+\node[box, right=of skill] (profit) {\textbf{Profitability}\\net return, break-even $c^\ast$\\SPA / RC vs cash, DSR};
+\draw[arrow] (data) -- (feat); \draw[arrow] (feat) -- (lab);
+\draw[arrow] (feat.south) -- (fold.north -| feat.south);
+\draw[arrow] (lab.south) |- (fold.east);
+\draw[arrow] (fold.south) -- (thr.north);
+\draw[arrow] (models) -- (thr); \draw[arrow] (thr) -- (exec);
+\draw[arrow] (exec.south) -- (profit.north);
+\draw[arrow] (exec.south) |- ++(0,-5mm) -| (skill.north);
+\draw[arrow] (bench) -- (skill);
+\end{tikzpicture}

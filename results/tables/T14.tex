@@ -1,0 +1,17 @@
+% Generated only from results.json; requires booktabs and longtable.
+\begin{longtable}{lrrrrrr}
+\toprule
+Strategy & Pooled AUC & CI low & CI high & p (AUC <= 0.5) & Test days & Status \\
+\midrule
+\endhead
+h6 lgbm & 0.6 & 0.589 & 0.612 & 0 & 998 & ok \\
+h6 logreg & 0.606 & 0.597 & 0.615 & 0 & 998 & ok \\
+h24 lgbm & 0.575 & 0.558 & 0.592 & 0 & 997 & ok \\
+h24 logreg & 0.593 & 0.581 & 0.603 & 0 & 997 & ok \\
+h96 lgbm & 0.544 & 0.516 & 0.571 & 0.002 & 994 & ok \\
+h96 logreg & 0.565 & 0.55 & 0.582 & 0 & 994 & ok \\
+h480 lgbm & 0.522 & 0.472 & 0.576 & 0.193 & 978 & ok \\
+h480 logreg & 0.521 & 0.479 & 0.562 & 0.158 & 978 & ok \\
+\bottomrule
+\end{longtable}
+{\footnotesize Day-block stationary bootstrap of pooled test rows (mean block 10 days, 1,000 draws, fixed seed); 95\% percentile CI. p is the one-sided share of bootstrap AUC <= 0.5.}

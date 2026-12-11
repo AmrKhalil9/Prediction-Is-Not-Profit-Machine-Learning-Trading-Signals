@@ -1,0 +1,43 @@
+% Generated only from results.json; requires booktabs and longtable.
+\begin{longtable}{lrrrrr}
+\toprule
+Strategy & Exit reason & Trades & Share (\%) & Mean gross (\%) & Mean net 10 bps (\%) \\
+\midrule
+\endhead
+h6 lgbm & tp & 11712 & 34.4 & 1.45 & 1.25 \\
+h6 lgbm & sl & 21130 & 62.1 & -1.05 & -1.25 \\
+h6 lgbm & timeout & 1178 & 3.46 & 0.195 & -0.00545 \\
+h6 random\_lgbm & all (repeat means) & 34020 & -- & -0.136 & -0.336 \\
+h6 logreg & tp & 20877 & 33.5 & 1.45 & 1.25 \\
+h6 logreg & sl & 38678 & 62.1 & -1.05 & -1.25 \\
+h6 logreg & timeout & 2729 & 4.38 & 0.156 & -0.0446 \\
+h6 logreg & delisted & 1 & 0.00161 & 0.0595 & -0.14 \\
+h6 random\_logreg & all (repeat means) & 62285 & -- & -0.149 & -0.348 \\
+h24 lgbm & tp & 2704 & 33.9 & 2.95 & 2.74 \\
+h24 lgbm & sl & 4954 & 62.2 & -2.05 & -2.24 \\
+h24 lgbm & timeout & 313 & 3.93 & 0.558 & 0.358 \\
+h24 random\_lgbm & all (repeat means) & 7971 & -- & -0.2 & -0.399 \\
+h24 logreg & tp & 4333 & 36.2 & 2.95 & 2.74 \\
+h24 logreg & sl & 7449 & 62.3 & -2.05 & -2.24 \\
+h24 logreg & timeout & 174 & 1.46 & 0.282 & 0.0816 \\
+h24 random\_logreg & all (repeat means) & 11956 & -- & -0.245 & -0.444 \\
+h96 lgbm & tp & 725 & 34.5 & 5.95 & 5.74 \\
+h96 lgbm & sl & 1223 & 58.2 & -4.05 & -4.24 \\
+h96 lgbm & timeout & 155 & 7.37 & 0.645 & 0.444 \\
+h96 random\_lgbm & all (repeat means) & 2103 & -- & -0.502 & -0.701 \\
+h96 logreg & tp & 1445 & 39 & 5.95 & 5.74 \\
+h96 logreg & sl & 2174 & 58.6 & -4.05 & -4.24 \\
+h96 logreg & timeout & 89 & 2.4 & 0.713 & 0.512 \\
+h96 random\_logreg & all (repeat means) & 3708 & -- & -0.137 & -0.336 \\
+h480 lgbm & tp & 341 & 34.8 & 14.9 & 14.7 \\
+h480 lgbm & sl & 557 & 56.8 & -10 & -10.2 \\
+h480 lgbm & timeout & 81 & 8.27 & 1.62 & 1.41 \\
+h480 lgbm & delisted & 1 & 0.102 & 3.7 & 3.49 \\
+h480 random\_lgbm & all (repeat means) & 980 & -- & -1.17 & -1.37 \\
+h480 logreg & tp & 411 & 39.2 & 14.9 & 14.7 \\
+h480 logreg & sl & 608 & 58 & -10 & -10.2 \\
+h480 logreg & timeout & 30 & 2.86 & 0.585 & 0.384 \\
+h480 random\_logreg & all (repeat means) & 1049 & -- & -0.948 & -1.15 \\
+\bottomrule
+\end{longtable}
+{\footnotesize Exit reasons as recorded in trades.parquet (tp, sl, timeout; no separate gap label exists, so gap stops are inside sl). Net is at 10 bps per side. Random repeats carry means only: no exit split.}

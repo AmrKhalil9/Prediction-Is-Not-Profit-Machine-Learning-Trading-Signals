@@ -1,0 +1,122 @@
+{
+  "fingerprint": "ee4d07b9d37f6150dd3b3193e41e016a1506e0652b99c67b48dc5f7647df75c0",
+  "model": "lgbm",
+  "months": [
+    "2024-01",
+    "2024-02",
+    "2024-03",
+    "2024-04",
+    "2024-05",
+    "2024-06",
+    "2024-07",
+    "2024-08",
+    "2024-09",
+    "2024-10",
+    "2024-11",
+    "2024-12",
+    "2025-01",
+    "2025-02",
+    "2025-03",
+    "2025-04",
+    "2025-05",
+    "2025-06",
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2025-12",
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09"
+  ],
+  "policy": "liquidate",
+  "signal_source": [
+    "signals.parquet"
+  ],
+  "n_signals": 39949,
+  "execution": {
+    "signal_not_found": 0,
+    "insufficient_data": 6,
+    "pair_open": 27941,
+    "max_concurrent": 9773,
+    "censored": 126
+  },
+  "n_repeats": 1000,
+  "cfg": {
+    "tp": 0.06,
+    "sl": 0.04,
+    "horizon": 96,
+    "max_concurrent": 10
+  },
+  "vs_independent_months": {
+    "n_independent": 2138,
+    "n_continuous": 2103,
+    "n_common": 2053,
+    "n_dropped": 85,
+    "n_added": 50,
+    "n_changed_exit": 0,
+    "share_dropped": 0.039756782039289056,
+    "independent_book_violations": {
+      "n_trades": 2138,
+      "same_pair_overlaps": 26,
+      "entries_over_capacity": 65,
+      "max_concurrent": 20
+    },
+    "continuous_book_violations": {
+      "n_trades": 2103,
+      "same_pair_overlaps": 0,
+      "entries_over_capacity": 0,
+      "max_concurrent": 10
+    }
+  },
+  "momentum_vs_independent": {
+    "n_independent": 7185,
+    "n_continuous": 7008,
+    "n_common": 6351,
+    "n_dropped": 834,
+    "n_added": 657,
+    "n_changed_exit": 0,
+    "share_dropped": 0.11607515657620042,
+    "independent_book_violations": {
+      "n_trades": 7185,
+      "same_pair_overlaps": 160,
+      "entries_over_capacity": 439,
+      "max_concurrent": 20
+    },
+    "continuous_book_violations": {
+      "n_trades": 7008,
+      "same_pair_overlaps": 0,
+      "entries_over_capacity": 0,
+      "max_concurrent": 10
+    }
+  },
+  "ema_rsi_vs_independent": {
+    "n_independent": 2728,
+    "n_continuous": 2689,
+    "n_common": 2664,
+    "n_dropped": 64,
+    "n_added": 25,
+    "n_changed_exit": 0,
+    "share_dropped": 0.02346041055718475,
+    "independent_book_violations": {
+      "n_trades": 2728,
+      "same_pair_overlaps": 42,
+      "entries_over_capacity": 62,
+      "max_concurrent": 18
+    },
+    "continuous_book_violations": {
+      "n_trades": 2689,
+      "same_pair_overlaps": 0,
+      "entries_over_capacity": 0,
+      "max_concurrent": 10
+    }
+  },
+  "definition": "all test-month signals replayed in entry-time order through one backtest state; fold = signal month; random benchmarks regenerated for the continuous trades"
+}

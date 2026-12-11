@@ -1,6 +1,6 @@
 # Prediction Is Not Profit: Machine-Learning Trading Signals, Transaction Costs and the Break-Even Fee in Crypto Spot Markets
 
-Analysis code for the paper **"Prediction Is Not Profit: Machine-Learning Trading Signals, Transaction Costs and the Break-Even Fee in Crypto Spot Markets"**
+Replication package (code, per-trade predictions and results) for the paper **"Prediction Is Not Profit: Machine-Learning Trading Signals, Transaction Costs and the Break-Even Fee in Crypto Spot Markets"**
 (Amr Abdelkhalik, Yara Ibrahim, Ahmed Hassanein, Sarah Khamis).
 
 The study fixes a protocol in advance and asks whether machine-learning trading signals on liquid crypto spot pairs earn
@@ -18,13 +18,16 @@ and deflated Sharpe ratios.
 
 | Path | Contents |
 |---|---|
-| `code/cryptolab/` | config, features, labels, split, backtest, baselines, dataset builder, data downloaders and pinned pairs, models, and `research/` (walk-forward, continuous books, statistics, report) |
-| `code/scripts/` | pair selection and the pipeline driver `regen_p5_v2.sh` |
-| `code/tests/` | unit tests, including the look-ahead leakage tests |
+| `code/` | `cryptolab/` package (config, features, labels, split, backtest, baselines, dataset builder, data downloaders and pinned pairs, models, `research/` walk-forward, continuous books, statistics, report), `tests/`, and `scripts/` (pair selection and the pipeline driver `regen_p5_v2.sh`) |
+| `results/` | `results.json` (every metric), `macros.tex` (every number as a LaTeX macro), `macros_used_v2.tex` (the subset the manuscript uses), `runs.json` (post-review variants), `tables/`, `figs/`, `README.md` (report notes) |
+| `predictions/` | per fold and per model: `trades.parquet` and `test_preds.parquet` under `wf_h{6,24,96,480}/<YYYY-MM>/<model>/`; the executable continuous books (`trades.parquet`, `summary.json`) under `wf_h*/continuous/<model>/` |
+| `paper/paper_tables/` | the paper's generated tables (`T1`..`T15`, `execution`, `portfolio`), figures (`F1`..`F6`) and `fig_pipeline.tex` |
 | `reproduce.sh` | runs the full pipeline end to end |
 
-This repository contains code only. Data will be available from the corresponding author upon reasonable request, and
-`reproduce.sh` rebuilds the inputs from public archives.
+`predictions/` covers the two primary learners (LightGBM and logistic regression) at all four holding periods. The additional
+learners and robustness variants are provided as summary results in `results/runs.json`; `reproduce.sh` regenerates their
+per-trade files. Per-pair results are in `results/results.json` (`per_pair` under each strategy's `robustness` entry). The file
+numbers of the generated tables (`T1`..`T15`) are not the table numbers used in the paper.
 
 ## Data
 
@@ -50,10 +53,12 @@ and `figs/`; the manuscript only reads the macros); none is typed by hand. Unit 
 
 ## Licence
 
-MIT.
+Code: MIT. Predictions and results are derived from public Binance market data and are released under CC BY 4.0.
 
 ## Provenance note
-
-The files in `code/` are the research code after packaging (paths and author metadata anonymised, no logic change). An unused
-code path in `walkforward.py`, for a learner that was withdrawn and is not reported in the paper, was removed. No reported
-number used it.
+The code hashes recorded inside `results/results.json` and `results/runs.json` identify the research code at the time the
+results were generated. The files in `code/` are that code after packaging (paths and author metadata anonymised, no
+logic change), so their hashes differ from the recorded ones. `reproduce.sh` regenerates every number in the paper.
+The released `walkforward.py` no longer contains an unused code path for a learner that was withdrawn and is not reported in the
+paper. The provenance list in `results/results.json` still names that module, because it was in the code tree when the results were
+generated. No reported number used it.

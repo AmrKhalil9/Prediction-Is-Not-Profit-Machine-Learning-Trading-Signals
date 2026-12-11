@@ -1,0 +1,17 @@
+% Generated only from results.json; requires booktabs and longtable.
+\begin{longtable}{lrrrrrrrrrr}
+\toprule
+Model & AUC pooled & AUC month mean & SD & Brier & ECE (\%) & Val AUC & Gross excess (\%) & Folds >=p95 & Vol-matched excess (\%) & Vol folds >=p95 \\
+\midrule
+\endhead
+h6 lgbm & 0.6 & 0.601 & 0.0333 & 0.198 & 3.14 & 0.605 & -0.00972 & 5 & 0.0108 & 9 \\
+h6 logreg & 0.606 & 0.6 & 0.0301 & 0.243 & 21.7 & 0.605 & -0.0106 & 5 & -0.00447 & 4 \\
+h24 lgbm & 0.575 & 0.581 & 0.0394 & 0.208 & 3.1 & 0.591 & -0.0515 & 5 & -0.0285 & 4 \\
+h24 logreg & 0.593 & 0.587 & 0.0347 & 0.245 & 19.8 & 0.589 & 0.0411 & 8 & 0.0329 & 5 \\
+h96 lgbm & 0.544 & 0.552 & 0.0445 & 0.216 & 3.55 & 0.578 & 0.246 & 9 & 0.223 & 9 \\
+h96 logreg & 0.565 & 0.569 & 0.0398 & 0.245 & 17.6 & 0.559 & 0.0978 & 5 & 0.0719 & 2 \\
+h480 lgbm & 0.522 & 0.554 & 0.0644 & 0.228 & 7.58 & 0.603 & 0.8 & 8 & 0.0815 & 5 \\
+h480 logreg & 0.521 & 0.57 & 0.0699 & 0.251 & 16.6 & 0.527 & 0.997 & 8 & 0.325 & 4 \\
+\bottomrule
+\end{longtable}
+{\footnotesize AUC uses every labeled scored row, not just executed trades. Validation windows overlap. Excess is vs the count-matched random benchmark and vs the ATR-decile-matched (volatility-matched) random benchmark.}
