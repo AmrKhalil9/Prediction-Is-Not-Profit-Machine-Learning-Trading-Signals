@@ -22,6 +22,7 @@ and deflated Sharpe ratios.
 | `results/` | `results.json` (every metric), `macros.tex` (every number as a LaTeX macro), `macros_used_v2.tex` (the subset the manuscript uses), `runs.json` (post-review variants), `tables/`, `figs/`, `README.md` (report notes) |
 | `predictions/` | per fold and per model: `trades.parquet` and `test_preds.parquet` under `wf_h{6,24,96,480}/<YYYY-MM>/<model>/`; the executable continuous books (`trades.parquet`, `summary.json`) under `wf_h*/continuous/<model>/` |
 | `paper/paper_tables/` | the paper's generated tables (`T1`..`T15`, `execution`, `portfolio`), figures (`F1`..`F6`) and `fig_pipeline.tex` |
+| `PROTOCOL.md` | the study protocol with its dated amendments A1–A3, unedited; departures from it are disclosed in the paper (Section 8.5) |
 | `reproduce.sh` | runs the full pipeline end to end |
 
 `predictions/` covers the two primary learners (LightGBM and logistic regression) at all four holding periods. The additional
